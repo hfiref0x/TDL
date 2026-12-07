@@ -43,7 +43,7 @@ anyway, but... Microsoft is Microsoft.
 - Part IV - DISPATCH_LEVEL: the bug that bugchecked, and the ioctl that fixed it
 - Part V - The loader pipeline, end to end
 - Part VI - Where it ends: adjacent history
-- Appendix A - TDL v2.0.0 execution log (serving as example)
+- Appendix A - Live execution of TDL 2.0.0 (Windows 11 26H2, default route, 3.1.6)
 - Appendix B - Sources
 
 ---
@@ -1039,7 +1039,7 @@ And the final conclusion: **Gather your strength and publish your work if you fe
 
 ---
 
-# Appendix A - Live execution (default route, 3.1.6)
+# Appendix A - Live execution of TDL 2.0.0 (Windows 11 26H2, default route, 3.1.6)
 
 <img src="docs/tdl2026.jpg" alt="TDL 2.0.0 on Windows 11 26H2" width="1200">
 
