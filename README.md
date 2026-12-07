@@ -1065,4 +1065,3 @@ External:
 - [NVD CVE-2017-3563.](https://nvd.nist.gov/vuln/detail/cve-2017-3563)
 - [TDL issue #15 ("BSOD on Windows 10 [15063]", 2017-04-17)](https://github.com/hfiref0x/TDL/issues/15)
 - [MS Learn, "Dispatch Routines and IRQLs"; "Managing Hardware Priorities"](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/managing-hardware-priorities)
-- [hfiref0x/TDL, the Turla Driver Loader](https://github.com/hfiref0x/TDL/)
