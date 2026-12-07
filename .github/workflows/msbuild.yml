@@ -1,0 +1,46 @@
+name: Build TDL
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+  workflow_dispatch:
+
+env:
+  BUILD_CONFIGURATION: Release
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v3
+
+      - name: Build TDL x64
+        working-directory: ./src/Furutaka
+        run: msbuild Furutaka.sln /m /p:Platform=x64 /p:Configuration=${{ env.BUILD_CONFIGURATION }} /p:PlatformToolset=v145
+
+      - name: Collect artifacts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path Package\Application | Out-Null
+
+          $exePath = "src\Furutaka\output\x64\${{ env.BUILD_CONFIGURATION }}\Furutaka.exe"
+
+          if (!(Test-Path $exePath)) {
+            throw "Furutaka.exe not found at $exePath"
+          }
+
+          Copy-Item $exePath "Package\Application\Furutaka.exe" -Force
+
+      - name: Upload TDL snapshot
+        uses: actions/upload-artifact@v6
+        with:
+          name: tdl_snapshot
+          path: Package\Application\*
+          if-no-files-found: error
